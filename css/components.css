@@ -23,6 +23,25 @@
     box-shadow: 0 10px 30px rgba(244, 162, 97, 0.35);
 }
 
+.btn--primary {
+    background: var(--gradient-brand);
+    color: var(--color-white);
+    box-shadow: 0 10px 26px rgba(30, 86, 160, 0.28);
+}
+
+.btn--primary:hover {
+    box-shadow: 0 14px 32px rgba(0, 168, 150, 0.32);
+}
+
+.btn__arrow {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+.btn:hover .btn__arrow { transform: translateX(3px); }
+
 .btn--outline-light {
     color: var(--color-white);
     border: 1px solid rgba(255, 255, 255, 0.35);
@@ -38,9 +57,11 @@
     aspect-ratio: 1;
 }
 
-.btn__icon {
+.btn__icon,
+.btn__svg {
     width: 16px;
     height: 16px;
+    flex-shrink: 0;
     transition: transform var(--transition-fast);
 }
 

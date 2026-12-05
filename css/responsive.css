@@ -1,6 +1,5 @@
 @media (max-width: 1080px) {
     .pricing__grid { grid-template-columns: repeat(2, 1fr); }
-    .pricing-card--highlight { transform: none; order: -1; }
     .outcomes__recommendation { grid-template-columns: 1fr; }
     .outcomes__rec-media { aspect-ratio: 16/9; order: -1; }
 }
@@ -26,6 +25,16 @@
     .hero__scroll-cue { display: none; }
 
     .pricing__grid { grid-template-columns: 1fr; }
+    .pricing__demo-banner { flex-direction: column; align-items: flex-start; }
+
+    .legal-drawer__header { padding: 1.25rem 1.25rem 1rem; }
+    .legal-drawer__body { padding: 1.15rem 1.25rem 1.5rem; }
+    .legal-drawer__footer { padding: 0.9rem 1.25rem; }
+    .legal-toc__list { grid-template-columns: 1fr; }
+
+    .demo-form__row { grid-template-columns: 1fr; }
+    .demo-form__footer { flex-direction: column; align-items: stretch; }
+    .demo-form__footer .btn { justify-content: center; }
 
     .solution__metrics { grid-template-columns: 1fr; gap: 1.5rem; }
 

@@ -49,5 +49,6 @@ p { color: var(--color-ink-soft); }
 }
 
 .badge--teal { background: var(--color-teal-soft); color: #007567; }
+.badge--teal-light { background: rgba(124, 224, 211, 0.16); color: #7CE0D3; }
 .badge--orange { background: rgba(244, 162, 97, 0.18); color: #a5560f; }
 .badge--blue { background: var(--color-blue-soft); color: var(--color-blue); }

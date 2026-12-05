@@ -30,6 +30,12 @@
                 el.addEventListener('mouseenter', () => ring.classList.add('cursor-ring--active'));
                 el.addEventListener('mouseleave', () => ring.classList.remove('cursor-ring--active'));
             });
+            document.querySelectorAll('input:not([type="checkbox"]), select, textarea').forEach((el) => {
+                if (el.dataset.cursorTextBound) return;
+                el.dataset.cursorTextBound = 'true';
+                el.addEventListener('mouseenter', () => ring.classList.add('cursor-ring--text'));
+                el.addEventListener('mouseleave', () => ring.classList.remove('cursor-ring--text'));
+            });
         }
         bindHoverTargets();
         document.addEventListener('languagechange', bindHoverTargets);
@@ -310,27 +316,264 @@
         segmentsPager.addEventListener('mouseleave', resetAuto);
     }
 
-    /* ---------- Legal drawer ---------- */
+    /* ---------- Pricing technical details toggle ---------- */
+    const techButtons = document.querySelectorAll('[data-tech-toggle]');
+    function syncTechLabel(btn, isOpen) {
+        const label = btn.querySelector('[data-tech-label]');
+        if (!label || !window.SFD_t) return;
+        label.textContent = window.SFD_t(isOpen ? 'pricing.techDetailHide' : 'pricing.techDetail');
+    }
+
+    techButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const card = btn.closest('.pricing-card');
+            const panel = card?.querySelector('[data-tech-panel]');
+            if (!panel) return;
+            const willOpen = panel.hidden;
+            panel.hidden = !willOpen;
+            btn.setAttribute('aria-expanded', String(willOpen));
+            syncTechLabel(btn, willOpen);
+        });
+    });
+
+    document.addEventListener('languagechange', () => {
+        techButtons.forEach((btn) => {
+            const isOpen = btn.getAttribute('aria-expanded') === 'true';
+            syncTechLabel(btn, isOpen);
+        });
+    });
+
+    /* ---------- Body scroll lock helper ---------- */
     const legalDrawer = document.querySelector('[data-legal-drawer]');
+    const demoModal = document.querySelector('[data-demo-modal]');
+
+    function syncBodyLock() {
+        const legalOpen = legalDrawer && !legalDrawer.hidden;
+        const demoOpen = demoModal && !demoModal.hidden;
+        document.body.style.overflow = (legalOpen || demoOpen) ? 'hidden' : '';
+    }
+
+    /* ---------- Legal drawer ---------- */
     if (legalDrawer) {
+        const legalScroll = legalDrawer.querySelector('[data-legal-scroll]');
+        const legalEyebrow = legalDrawer.querySelector('[data-legal-eyebrow]');
+        const legalTitle = legalDrawer.querySelector('[data-legal-title]');
+        const legalMeta = legalDrawer.querySelector('[data-legal-meta]');
+        const legalTopBtn = legalDrawer.querySelector('[data-legal-top]');
+
+        function openLegal(kind) {
+            const isTerms = kind === 'terms';
+            const prefix = isTerms ? 'legal.terms' : 'legal.privacy';
+
+            if (legalEyebrow) {
+                legalEyebrow.dataset.i18n = `${prefix}Eyebrow`;
+                if (window.SFD_t) legalEyebrow.textContent = window.SFD_t(`${prefix}Eyebrow`);
+            }
+            if (legalTitle) {
+                legalTitle.dataset.i18n = `${prefix}Title`;
+                if (window.SFD_t) legalTitle.textContent = window.SFD_t(`${prefix}Title`);
+            }
+            if (legalMeta) {
+                legalMeta.dataset.i18n = `${prefix}Meta`;
+                if (window.SFD_t) legalMeta.textContent = window.SFD_t(`${prefix}Meta`);
+            }
+            if (legalTopBtn) {
+                legalTopBtn.hidden = !isTerms;
+            }
+
+            legalDrawer.querySelectorAll('[data-legal-content]').forEach((c) => {
+                c.hidden = c.dataset.legalContent !== kind;
+            });
+            legalDrawer.hidden = false;
+            if (legalScroll) legalScroll.scrollTop = 0;
+            syncBodyLock();
+        }
+
+        function closeLegal() {
+            legalDrawer.hidden = true;
+            syncBodyLock();
+        }
+
         document.querySelectorAll('[data-legal]').forEach((link) => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
-                const kind = link.dataset.legal;
-                legalDrawer.querySelectorAll('[data-legal-content]').forEach((c) => {
-                    c.hidden = c.dataset.legalContent !== kind;
-                });
-                legalDrawer.hidden = false;
+                openLegal(link.dataset.legal);
             });
         });
+
+        legalDrawer.querySelectorAll('[data-legal-anchor]').forEach((anchor) => {
+            anchor.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = anchor.dataset.legalAnchor;
+                const targetEl = legalDrawer.querySelector(`#${targetId}`);
+                if (targetEl && legalScroll) {
+                    const top = targetEl.offsetTop - 16;
+                    legalScroll.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                }
+            });
+        });
+
+        legalTopBtn?.addEventListener('click', () => {
+            legalScroll?.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
         legalDrawer.querySelectorAll('[data-legal-close]').forEach((btn) => {
-            btn.addEventListener('click', () => { legalDrawer.hidden = true; });
+            btn.addEventListener('click', closeLegal);
         });
     }
+
+    /* ---------- Demo request modal ---------- */
+    if (demoModal) {
+        const formView = demoModal.querySelector('[data-demo-form-view]');
+        const successView = demoModal.querySelector('[data-demo-success-view]');
+        const form = demoModal.querySelector('[data-demo-form]');
+        const errorBox = demoModal.querySelector('[data-demo-error]');
+        const submitBtn = demoModal.querySelector('[data-demo-submit]');
+        const summaryBox = demoModal.querySelector('[data-demo-summary]');
+        const mailtoBtn = demoModal.querySelector('[data-demo-mailto]');
+        const resetBtn = demoModal.querySelector('[data-demo-reset]');
+
+        function showFormView() {
+            if (formView) formView.hidden = false;
+            if (successView) successView.hidden = true;
+            if (errorBox) {
+                errorBox.hidden = true;
+                errorBox.textContent = '';
+            }
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                if (window.SFD_t) submitBtn.textContent = window.SFD_t('demoForm.submit');
+            }
+        }
+
+        function openDemoModal() {
+            showFormView();
+            demoModal.hidden = false;
+            syncBodyLock();
+            const firstInput = form?.querySelector('input[name="fullName"]');
+            setTimeout(() => firstInput?.focus(), 60);
+        }
+
+        function closeDemoModal() {
+            demoModal.hidden = true;
+            syncBodyLock();
+        }
+
+        document.querySelectorAll('[data-demo-open]').forEach((btn) => {
+            btn.addEventListener('click', openDemoModal);
+        });
+
+        demoModal.querySelectorAll('[data-demo-close]').forEach((btn) => {
+            btn.addEventListener('click', closeDemoModal);
+        });
+
+        resetBtn?.addEventListener('click', () => {
+            form?.reset();
+            showFormView();
+        });
+
+        function showError(msg) {
+            if (!errorBox) return;
+            errorBox.textContent = msg;
+            errorBox.hidden = false;
+        }
+
+        form?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (errorBox) errorBox.hidden = true;
+
+            const data = new FormData(form);
+            const fullName = String(data.get('fullName') || '').trim();
+            const email = String(data.get('email') || '').trim();
+            const company = String(data.get('company') || '').trim();
+            const ruc = String(data.get('ruc') || '').trim();
+            const dealerSelect = form.querySelector('select[name="dealerType"]');
+            const dealerTypeLabel = dealerSelect?.selectedOptions[0]?.textContent || String(data.get('dealerType') || '');
+            const planSelect = form.querySelector('select[name="plan"]');
+            const planLabel = planSelect?.selectedOptions[0]?.textContent || String(data.get('plan') || '');
+            const message = String(data.get('message') || '').trim();
+            const acceptTerms = form.querySelector('input[name="acceptTerms"]')?.checked;
+
+            const t = window.SFD_t || ((k) => k);
+
+            if (!fullName || !email || !company) {
+                showError(t('demoForm.errorRequired'));
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showError(t('demoForm.errorEmail'));
+                return;
+            }
+            if (!acceptTerms) {
+                showError(t('demoForm.errorTerms'));
+                return;
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = t('demoForm.sending');
+            }
+
+            setTimeout(() => {
+                if (summaryBox) {
+                    summaryBox.replaceChildren();
+                    const rows = [
+                        [t('demoSuccess.summaryCompany'), ruc ? `${company} (RUC: ${ruc})` : company],
+                        [t('demoSuccess.summaryEmail'), `${fullName} · ${email}`],
+                        [t('demoSuccess.summaryType'), dealerTypeLabel],
+                        [t('demoSuccess.summaryPlan'), planLabel]
+                    ];
+                    rows.forEach(([label, val]) => {
+                        const div = document.createElement('div');
+                        const strong = document.createElement('strong');
+                        strong.textContent = `${label}: `;
+                        const span = document.createElement('span');
+                        span.textContent = val;
+                        div.append(strong, span);
+                        summaryBox.appendChild(div);
+                    });
+                }
+
+                if (mailtoBtn) {
+                    const subject = encodeURIComponent(`${t('demoSuccess.mailtoSubject')} - ${company}`);
+                    const bodyLines = [
+                        `${t('demoSuccess.summaryCompany')}: ${company}`,
+                        ruc ? `RUC: ${ruc}` : null,
+                        `${t('demoSuccess.summaryEmail')}: ${fullName} (${email})`,
+                        `${t('demoSuccess.summaryType')}: ${dealerTypeLabel}`,
+                        `${t('demoSuccess.summaryPlan')}: ${planLabel}`,
+                        message ? `\n${message}` : null
+                    ].filter(Boolean).join('\n');
+                    mailtoBtn.href = `mailto:soporte@smartfinancedrive.com?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+                }
+
+                if (formView) formView.hidden = true;
+                if (successView) successView.hidden = false;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = t('demoForm.submit');
+                }
+            }, 450);
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (legalDrawer && !legalDrawer.hidden) {
+            legalDrawer.hidden = true;
+            syncBodyLock();
+            return;
+        }
+        if (demoModal && !demoModal.hidden) {
+            demoModal.hidden = true;
+            syncBodyLock();
+        }
+    });
 
     /* ---------- Smooth anchor scrolling offset for fixed header ---------- */
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener('click', (e) => {
+            if (link.hasAttribute('data-legal-anchor')) return;
             const id = link.getAttribute('href');
             if (id.length < 2) return;
             const target = document.querySelector(id);

@@ -451,41 +451,109 @@
     <div class="container">
         <div class="pricing__head">
             <p class="eyebrow" data-reveal data-i18n="pricing.eyebrow">Modelo de negocio</p>
-            <h2 class="section-title" data-reveal data-i18n="pricing.title">Membresías B2B para concesionarias</h2>
-            <p class="pricing__lede" data-reveal data-i18n="pricing.lede">SmartFinance Drive es gratuito para compradores.</p>
+            <h2 class="section-title" data-reveal data-i18n="pricing.title">Planes y Suscripción Directa para Concesionarias</h2>
+            <p class="pricing__lede" data-reveal data-i18n="pricing.lede">SmartFinance Drive es gratuito para compradores. Selecciona el plan que mejor se adapte a tu volumen de inventario y solicitudes crediticias.</p>
         </div>
 
         <div class="pricing__grid">
             <article class="pricing-card" data-reveal>
-                <h3 data-i18n="price1.title">Plan Concesionaria Nueva</h3>
-                <p class="pricing-card__desc" data-i18n="price1.desc">Pensado para distribuidores autorizados de marca.</p>
+                <div class="pricing-card__top">
+                    <span class="badge badge--blue" data-i18n="price1.badge">Concesionarias en crecimiento</span>
+                    <h3 data-i18n="price1.title">Plan Profesional Dealer</h3>
+                    <div class="pricing-card__price">
+                        <span class="pricing-card__currency">$</span>
+                        <strong class="pricing-card__amount">189</strong>
+                        <span class="pricing-card__period" data-i18n="pricing.perMonth">/ mes</span>
+                    </div>
+                    <p class="pricing-card__desc" data-i18n="price1.desc">Ideal para concesionarias medianas en crecimiento.</p>
+                </div>
+
                 <ul class="pricing-card__features">
-                    <li data-i18n="price1.f1">Ficha de vehículo con versiones y promociones de fábrica</li>
-                    <li data-i18n="price1.f2">Leads con pre-evaluación crediticia incluida</li>
-                    <li data-i18n="price1.f3">Panel de analítica de conversión a test drive</li>
+                    <li data-i18n="price1.f1">Hasta 100 vehículos activos</li>
+                    <li data-i18n="price1.f2">Hasta 500 simulaciones/mes</li>
+                    <li data-i18n="price1.f3">Fichas para autos nuevos y usados con leads pre-evaluados</li>
+                    <li data-i18n="price1.f4">Panel de gestión B2B y renovación mensual sin permanencia</li>
                 </ul>
+
+                <div class="pricing-card__actions">
+                    <a href="https://smartfinance-drive-webapp.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn--primary pricing-card__btn" data-hover>
+                        <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                        <span data-i18n="pricing.activate">Activar Suscripción Directa</span>
+                    </a>
+                    <button type="button" class="pricing-card__detail-toggle" data-tech-toggle aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        <span data-tech-label data-i18n="pricing.techDetail">Ver Detalle Técnico</span>
+                    </button>
+                </div>
+
+                <div class="pricing-card__tech" data-tech-panel hidden>
+                    <h4 data-i18n="price1.techTitle">Especificaciones técnicas del plan</h4>
+                    <ul>
+                        <li data-i18n="price1.t1">Capacidad: hasta 100 unidades activas (nuevas o usadas).</li>
+                        <li data-i18n="price1.t2">Motor financiero: hasta 500 simulaciones TEA, TCEA, VAN, TIR y scoring/mes.</li>
+                        <li data-i18n="price1.t3">Validación RUC/SUNAT y correo corporativo incluida.</li>
+                        <li data-i18n="price1.t4">Analítica de conversión a prueba de manejo y rotación de patio.</li>
+                    </ul>
+                </div>
             </article>
 
             <article class="pricing-card pricing-card--highlight" data-reveal>
-                <span class="pricing-card__ribbon" data-i18n="price2.ribbon">Ambos planes</span>
-                <h3 data-i18n="price2.title">Panel de gestión B2B</h3>
-                <p class="pricing-card__desc" data-i18n="price2.desc">Incluido en ambas membresías.</p>
-                <ul class="pricing-card__features">
-                    <li data-i18n="price2.f1">Publicación ilimitada de unidades activas</li>
-                    <li data-i18n="price2.f2">Analítica diferenciada por tipo de vehículo</li>
-                    <li data-i18n="price2.f3">Renovación mensual, sin permanencia forzada</li>
-                </ul>
-            </article>
+                <span class="pricing-card__ribbon" data-i18n="price2.ribbon">Alto volumen</span>
+                <div class="pricing-card__top">
+                    <span class="badge badge--teal-light" data-i18n="price2.badge">Redes y grupos automotrices</span>
+                    <h3 data-i18n="price2.title">Plan Corporativo Platinum</h3>
+                    <div class="pricing-card__price">
+                        <span class="pricing-card__currency">$</span>
+                        <strong class="pricing-card__amount">349</strong>
+                        <span class="pricing-card__period" data-i18n="pricing.perMonth">/ mes</span>
+                    </div>
+                    <p class="pricing-card__desc" data-i18n="price2.desc">Para grandes redes de concesionarias con alto volumen.</p>
+                </div>
 
-            <article class="pricing-card" data-reveal>
-                <h3 data-i18n="price3.title">Plan Concesionaria Usada</h3>
-                <p class="pricing-card__desc" data-i18n="price3.desc">Para patios multimarca.</p>
                 <ul class="pricing-card__features">
-                    <li data-i18n="price3.f1">Ficha con kilometraje, condición e historial</li>
-                    <li data-i18n="price3.f2">Mayor exposición para unidades con más días en patio</li>
-                    <li data-i18n="price3.f3">Leads con presupuesto compatible pre-calificado</li>
+                    <li data-i18n="price2.f1">Hasta 500 vehículos activos</li>
+                    <li data-i18n="price2.f2">Hasta 2500 simulaciones/mes</li>
+                    <li data-i18n="price2.f3">Analítica diferenciada multi-sucursal (nuevos y usados)</li>
+                    <li data-i18n="price2.f4">Prioridad en exposición de inventario y soporte B2B dedicado</li>
                 </ul>
+
+                <div class="pricing-card__actions">
+                    <a href="https://smartfinance-drive-webapp.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn--warm pricing-card__btn" data-hover>
+                        <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                        <span data-i18n="pricing.activate">Activar Suscripción Directa</span>
+                    </a>
+                    <button type="button" class="pricing-card__detail-toggle" data-tech-toggle aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        <span data-tech-label data-i18n="pricing.techDetail">Ver Detalle Técnico</span>
+                    </button>
+                </div>
+
+                <div class="pricing-card__tech" data-tech-panel hidden>
+                    <h4 data-i18n="price2.techTitle">Especificaciones técnicas del plan</h4>
+                    <ul>
+                        <li data-i18n="price2.t1">Capacidad: hasta 500 unidades activas distribuidas en múltiples sedes.</li>
+                        <li data-i18n="price2.t2">Motor financiero: hasta 2,500 simulaciones TEA, TCEA, VAN, TIR y scoring/mes.</li>
+                        <li data-i18n="price2.t3">Reportes ejecutivos por tipo de vehículo, días en patio y embudo crediticio.</li>
+                        <li data-i18n="price2.t4">Onboarding asistido y soporte prioritario para equipos comerciales.</li>
+                    </ul>
+                </div>
             </article>
+        </div>
+
+        <div class="pricing__demo-banner" data-reveal>
+            <div class="pricing__demo-copy">
+                <span class="eyebrow" data-i18n="demoBanner.eyebrow">Panel de gestión B2B incluido en ambos planes</span>
+                <h3 data-i18n="demoBanner.title">¿Quieres conocer la plataforma con tu equipo antes de suscribirte?</h3>
+                <p data-i18n="demoBanner.desc">Solicita una demostración guiada por correo electrónico. Nuestro equipo revisará tus datos y coordinará una sesión personalizada según tu inventario (no es acceso inmediato).</p>
+            </div>
+            <div class="pricing__demo-actions">
+                <span class="magnetic-target" data-magnetic data-magnetic-max="12">
+                    <button type="button" class="btn btn--outline-dark" data-demo-open data-hover>
+                        <svg class="btn__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                        <span data-i18n="demo.cta">Solicitar demo</span>
+                    </button>
+                </span>
+            </div>
         </div>
     </div>
 </section>
@@ -558,6 +626,9 @@
             <span class="magnetic-target" data-magnetic data-magnetic-max="16">
                 <a href="https://smartfinance-drive-webapp.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light" data-hover data-i18n="finalcta.cta2">Afiliar mi concesionaria</a>
             </span>
+            <span class="magnetic-target" data-magnetic data-magnetic-max="16">
+                <button type="button" class="btn btn--outline-light" data-demo-open data-hover data-i18n="demo.cta">Solicitar demo</button>
+            </span>
         </div>
     </div>
 </section>
@@ -587,7 +658,7 @@
             <span class="site-footer__col-title" data-i18n="footer.col2Title">Startup</span>
             <a href="#equipo" data-i18n="footer.link5">Equipo</a>
             <a href="#home" data-i18n="footer.link6">Inicio</a>
-            <a href="#" data-legal="terms" data-i18n="footer.link7">Términos</a>
+            <a href="#" data-legal="terms" data-i18n="footer.link7">Términos y Condiciones</a>
             <a href="#" data-legal="privacy" data-i18n="footer.link8">Privacidad</a>
         </nav>
 
@@ -611,17 +682,239 @@
         <span data-i18n="footer.copyright">© 2026 tux-squad · SmartFinance Drive. Proyecto académico de Ingeniería de Software.</span>
     </div>
 
-    <div class="legal-drawer" data-legal-drawer hidden>
+    <div class="legal-drawer" data-legal-drawer hidden role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
         <div class="legal-drawer__backdrop" data-legal-close></div>
         <aside class="legal-drawer__panel">
-            <button class="legal-drawer__close" data-legal-close aria-label="Cerrar">&times;</button>
-            <div data-legal-content="terms">
-                <h3 data-i18n="legal.termsTitle">Términos de uso</h3>
-                <p data-i18n="legal.termsBody">Contenido de ejemplo para el proyecto académico SmartFinance Drive.</p>
+            <div class="legal-drawer__header">
+                <div class="legal-drawer__heading">
+                    <span class="eyebrow" data-legal-eyebrow data-i18n="legal.termsEyebrow">Políticas de SmartFinance Drive</span>
+                    <h3 id="legal-modal-title" data-legal-title data-i18n="legal.termsTitle">Términos y Condiciones</h3>
+                    <p class="legal-drawer__meta" data-legal-meta data-i18n="legal.termsMeta">Última actualización: 25 de noviembre de 2026 · Adaptado para SmartFinance Drive</p>
+                </div>
+                <button type="button" class="legal-drawer__close" data-legal-close aria-label="Cerrar" data-i18n-aria="common.close">&times;</button>
             </div>
-            <div data-legal-content="privacy" hidden>
-                <h3 data-i18n="legal.privacyTitle">Política de privacidad</h3>
-                <p data-i18n="legal.privacyBody">Contenido de ejemplo para el proyecto académico SmartFinance Drive.</p>
+
+            <div class="legal-drawer__body" data-legal-scroll>
+                <div data-legal-content="terms">
+                    <nav class="legal-toc" aria-label="Contenido">
+                        <h4 class="legal-toc__title" data-i18n="legal.tocTitle">Contenido</h4>
+                        <ol class="legal-toc__list">
+                            <li><a href="#terms-interpretation-definitions" data-legal-anchor="terms-interpretation-definitions" data-i18n="legal.toc1">1. Interpretación y Definiciones</a></li>
+                            <li><a href="#terms-acknowledgment" data-legal-anchor="terms-acknowledgment" data-i18n="legal.toc2">2. Aceptación y Alcance Financiero</a></li>
+                            <li><a href="#terms-intellectual-property" data-legal-anchor="terms-intellectual-property" data-i18n="legal.toc3">3. Propiedad Intelectual</a></li>
+                            <li><a href="#terms-feedback" data-legal-anchor="terms-feedback" data-i18n="legal.toc4">4. Tus Comentarios (Feedback)</a></li>
+                            <li><a href="#terms-third-party-links" data-legal-anchor="terms-third-party-links" data-i18n="legal.toc5">5. Enlaces a Sitios y Servicios de Terceros</a></li>
+                            <li><a href="#terms-prohibited-uses" data-legal-anchor="terms-prohibited-uses" data-i18n="legal.toc6">6. Usos Prohibidos y Verificación de Identidad</a></li>
+                            <li><a href="#terms-termination" data-legal-anchor="terms-termination" data-i18n="legal.toc7">7. Suspensión y Terminación</a></li>
+                            <li><a href="#terms-limitation-of-liability" data-legal-anchor="terms-limitation-of-liability" data-i18n="legal.toc8">8. Limitación de Responsabilidad</a></li>
+                            <li><a href="#terms-disclaimer" data-legal-anchor="terms-disclaimer" data-i18n="legal.toc9">9. Exención de Garantías ("TAL CUAL")</a></li>
+                            <li><a href="#terms-governing-law" data-legal-anchor="terms-governing-law" data-i18n="legal.toc10">10. Legislación Aplicable</a></li>
+                            <li><a href="#terms-disputes-resolution" data-legal-anchor="terms-disputes-resolution" data-i18n="legal.toc11">11. Resolución de Controversias</a></li>
+                            <li><a href="#terms-severability-waiver" data-legal-anchor="terms-severability-waiver" data-i18n="legal.toc12">12. Divisibilidad y Renuncia</a></li>
+                            <li><a href="#terms-translation" data-legal-anchor="terms-translation" data-i18n="legal.toc13">13. Interpretación de Traducciones</a></li>
+                            <li><a href="#terms-changes" data-legal-anchor="terms-changes" data-i18n="legal.toc14">14. Cambios a estos Términos</a></li>
+                            <li><a href="#terms-contact" data-legal-anchor="terms-contact" data-i18n="legal.toc15">15. Contáctanos</a></li>
+                        </ol>
+                    </nav>
+
+                    <p class="legal-terms__intro" data-i18n="legal.termsIntro">Por favor, lee detenidamente estos Términos y Condiciones antes de utilizar nuestra plataforma.</p>
+
+                    <div class="legal-terms__sections">
+                        <section id="terms-interpretation-definitions" class="legal-terms__section">
+                            <h4 data-i18n="legal.s1Title">1. Interpretación y Definiciones</h4>
+                            <p data-i18n="legal.s1Intro">Las palabras cuya letra inicial esté en mayúscula tienen significados definidos bajo las siguientes condiciones, aplicables tanto en singular como en plural.</p>
+                            <ul class="legal-terms__defs">
+                                <li data-i18n="legal.s1Def1"><strong>Plataforma / Servicio:</strong> se refiere a la aplicación web SmartFinance Drive, orientada a la simulación de créditos vehiculares, evaluación referencial de scoring, proyección de depreciación e intermediación comercial en Perú.</li>
+                                <li data-i18n="legal.s1Def2"><strong>Empresa ("Nosotros" o "Nuestro"):</strong> se refiere al equipo operador de SmartFinance Drive.</li>
+                                <li data-i18n="legal.s1Def3"><strong>País:</strong> se refiere a la República del Perú.</li>
+                                <li data-i18n="legal.s1Def4"><strong>Dispositivo:</strong> cualquier computadora, teléfono móvil o tableta con acceso a la web.</li>
+                                <li data-i18n="legal.s1Def5"><strong>Usuario ("Tú"):</strong> persona natural (Comprador) o persona jurídica (Concesionaria o Entidad Financiera) que accede o utiliza el Servicio.</li>
+                                <li data-i18n="legal.s1Def6"><strong>Comentarios (Feedback):</strong> sugerencias, mejoras o comentarios enviados por Ti respecto al Servicio.</li>
+                            </ul>
+                        </section>
+
+                        <section id="terms-acknowledgment" class="legal-terms__section">
+                            <h4 data-i18n="legal.s2Title">2. Aceptación y Alcance Financiero</h4>
+                            <p data-i18n="legal.s2P1">Estos Términos y Condiciones rigen el uso de SmartFinance Drive y constituyen el acuerdo completo entre Tú y la Empresa. Al acceder o registrarte, aceptas quedar sujeto a estos Términos. Si no estás de acuerdo con alguna parte, no debes utilizar el Servicio.</p>
+                            <p data-i18n="legal.s2P2">Declaras ser mayor de 18 años y contar con capacidad legal para contratar. El uso de la plataforma está prohibido para menores de edad.</p>
+                            <p data-i18n="legal.s2P3">SmartFinance Drive actúa exclusivamente como plataforma tecnológica de intermediación, simulación financiera y gestión comercial. No somos una entidad bancaria ni otorgamos créditos directamente: las simulaciones (TEA, TCEA, VAN, TIR), proyecciones de depreciación y puntajes de scoring son referenciales. La evaluación crediticia definitiva, tasas finales y desembolso dependen exclusivamente de la entidad financiera aliada seleccionada.</p>
+                        </section>
+
+                        <section id="terms-intellectual-property" class="legal-terms__section">
+                            <h4 data-i18n="legal.s3Title">3. Propiedad Intelectual</h4>
+                            <p data-i18n="legal.s3P1">El Servicio, su código fuente, diseño, cálculos financieros, marcas y contenidos originales (excluyendo el contenido o inventario cargado por los usuarios o concesionarias) son propiedad exclusiva de SmartFinance Drive y sus licenciantes, protegidos por las leyes del Perú y tratados internacionales.</p>
+                        </section>
+
+                        <section id="terms-feedback" class="legal-terms__section">
+                            <h4 data-i18n="legal.s4Title">4. Tus Comentarios (Feedback)</h4>
+                            <p data-i18n="legal.s4P1">Cualquier sugerencia o comentario que envíes sobre la plataforma podrá ser utilizado libremente por SmartFinance Drive de forma no exclusiva, perpetua y gratuita para mejorar el Servicio sin obligación de compensación.</p>
+                        </section>
+
+                        <section id="terms-third-party-links" class="legal-terms__section">
+                            <h4 data-i18n="legal.s5Title">5. Enlaces a Sitios y Servicios de Terceros</h4>
+                            <p data-i18n="legal.s5P1">La plataforma puede mostrar enlaces o integrar servicios externos (como pasarelas de pago Stripe, almacenamiento multimedia o validaciones ante RENIEC y SUNAT). SmartFinance Drive no controla ni asume responsabilidad por el contenido, disponibilidad o políticas de privacidad de sitios web o servicios de terceros.</p>
+                        </section>
+
+                        <section id="terms-prohibited-uses" class="legal-terms__section">
+                            <h4 data-i18n="legal.s6Title">6. Usos Prohibidos y Verificación de Identidad</h4>
+                            <p data-i18n="legal.s6P1">Solo puedes utilizar el Servicio para fines lícitos. Al registrarte autorizas la validación de tu identidad (DNI ante RENIEC para compradores, o RUC y correo corporativo ante SUNAT para concesionarias y bancos). Queda estrictamente prohibido:</p>
+                            <ul class="legal-terms__list">
+                                <li data-i18n="legal.s6L1">Usar el Servicio infringiendo leyes locales, nacionales o internacionales aplicables.</li>
+                                <li data-i18n="legal.s6L2">Suplantar la identidad de otra persona, concesionaria o entidad financiera, o ingresar información falsa.</li>
+                                <li data-i18n="legal.s6L3">Utilizar bots, scrapers o medios automatizados para extraer datos del catálogo o tasas sin autorización escrita.</li>
+                                <li data-i18n="legal.s6L4">Intentar acceder sin autorización, descompilar, sobrecargar (DoS) o introducir código malicioso en nuestros servidores.</li>
+                                <li data-i18n="legal.s6L5">Copiar, revender o sublicenciar el acceso al Servicio para construir un producto competidor.</li>
+                            </ul>
+                        </section>
+
+                        <section id="terms-termination" class="legal-terms__section">
+                            <h4 data-i18n="legal.s7Title">7. Suspensión y Terminación</h4>
+                            <p data-i18n="legal.s7P1">Podemos suspender o cancelar tu acceso de inmediato, sin previo aviso, si incumples estos Términos, detectamos fraude en la verificación de identidad o un uso indebido de las suscripciones B2B. Al terminar tu acceso, cesará tu derecho de uso.</p>
+                        </section>
+
+                        <section id="terms-limitation-of-liability" class="legal-terms__section">
+                            <h4 data-i18n="legal.s8Title">8. Limitación de Responsabilidad</h4>
+                            <p data-i18n="legal.s8P1">En la máxima medida permitida por la ley aplicable, la responsabilidad total de SmartFinance Drive y sus proveedores por cualquier reclamo relacionado con el Servicio se limitará al monto efectivamente pagado por Ti en suscripciones B2B a través de la plataforma durante los últimos doce meses, o a 100 USD si utilizas la plataforma de forma gratuita.</p>
+                            <p data-i18n="legal.s8P2">En ningún caso seremos responsables por daños indirectos, pérdida de beneficios, pérdida de datos o decisiones financieras tomadas exclusivamente con base en simulaciones referenciales.</p>
+                        </section>
+
+                        <section id="terms-disclaimer" class="legal-terms__section">
+                            <h4 data-i18n="legal.s9Title">9. Exención de Garantías ("TAL CUAL")</h4>
+                            <p data-i18n="legal.s9P1">El Servicio se proporciona "TAL CUAL" y "SEGÚN DISPONIBILIDAD", sin garantías expresas o implícitas de ningún tipo, incluyendo disponibilidad ininterrumpida o aprobación crediticia garantizada por parte de las entidades financieras aliadas.</p>
+                        </section>
+
+                        <section id="terms-governing-law" class="legal-terms__section">
+                            <h4 data-i18n="legal.s10Title">10. Legislación Aplicable</h4>
+                            <p data-i18n="legal.s10P1">Estos Términos y el uso de SmartFinance Drive se rigen por las leyes de la República del Perú, sin perjuicio de las normas de protección al consumidor aplicables.</p>
+                        </section>
+
+                        <section id="terms-disputes-resolution" class="legal-terms__section">
+                            <h4 data-i18n="legal.s11Title">11. Resolución de Controversias</h4>
+                            <p data-i18n="legal.s11P1">Ante cualquier inconveniente o disputa sobre el Servicio, aceptas intentar resolverlo primero de manera informal contactando a nuestro equipo de soporte. De no resolverse, serán competentes los tribunales de Lima, Perú.</p>
+                        </section>
+
+                        <section id="terms-severability-waiver" class="legal-terms__section">
+                            <h4 data-i18n="legal.s12Title">12. Divisibilidad y Renuncia</h4>
+                            <p data-i18n="legal.s12P1">Si alguna disposición de estos Términos resulta inválida o inaplicable, se interpretará conforme a la ley para cumplir su objetivo en la mayor medida posible y el resto de las disposiciones permanecerá plenamente vigente. La falta de ejercicio de un derecho no constituye renuncia al mismo.</p>
+                        </section>
+
+                        <section id="terms-translation" class="legal-terms__section">
+                            <h4 data-i18n="legal.s13Title">13. Interpretación de Traducciones</h4>
+                            <p data-i18n="legal.s13P1">Estos Términos están disponibles en español e inglés dentro de la plataforma para tu comodidad. En caso de discrepancia interpretativa bajo la ley peruana, prevalecerá la versión en español.</p>
+                        </section>
+
+                        <section id="terms-changes" class="legal-terms__section">
+                            <h4 data-i18n="legal.s14Title">14. Cambios a estos Términos</h4>
+                            <p data-i18n="legal.s14P1">Nos reservamos el derecho de modificar o reemplazar estos Términos en cualquier momento. Si la modificación es sustancial, haremos esfuerzos razonables por notificar con al menos 30 días de anticipación. El uso continuado tras la entrada en vigor implica la aceptación de los nuevos Términos.</p>
+                        </section>
+
+                        <section id="terms-contact" class="legal-terms__section">
+                            <h4 data-i18n="legal.s15Title">15. Contáctanos</h4>
+                            <p data-i18n="legal.s15P1">Si tienes preguntas sobre estos Términos y Condiciones, puedes escribirnos a <a href="mailto:soporte@smartfinancedrive.com" class="legal-terms__email">soporte@smartfinancedrive.com</a>.</p>
+                        </section>
+                    </div>
+                </div>
+
+                <div data-legal-content="privacy" hidden>
+                    <p data-i18n="legal.privacyBody">Contenido de ejemplo para el proyecto académico SmartFinance Drive. Sustituye este texto por tu política de privacidad real antes de publicar.</p>
+                </div>
+            </div>
+
+            <div class="legal-drawer__footer">
+                <button type="button" class="legal-drawer__top-btn" data-legal-top data-i18n="legal.backToTop">Volver arriba</button>
+                <button type="button" class="btn btn--primary" data-legal-close data-i18n="legal.understood">Entendido</button>
+            </div>
+        </aside>
+    </div>
+
+    <div class="demo-modal" data-demo-modal hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+        <div class="demo-modal__backdrop" data-demo-close></div>
+        <aside class="demo-modal__panel">
+            <button type="button" class="demo-modal__close" data-demo-close aria-label="Cerrar" data-i18n-aria="common.close">&times;</button>
+
+            <div data-demo-form-view>
+                <span class="eyebrow" data-i18n="demoModal.eyebrow">Demo guiada B2B</span>
+                <h3 id="demo-modal-title" class="demo-modal__title" data-i18n="demoModal.title">Solicitar una demo personalizada</h3>
+                <p class="demo-modal__subtitle" data-i18n="demoModal.subtitle">Completa el formulario para enviar tu solicitud por correo electrónico. El acceso no es inmediato: nuestro equipo revisará tu información y te responderá para agendar la sesión.</p>
+
+                <form class="demo-form" data-demo-form novalidate>
+                    <div class="demo-form__row">
+                        <label class="demo-form__field">
+                            <span data-i18n="demoForm.nameLabel">Nombre completo *</span>
+                            <input type="text" name="fullName" required placeholder="Ej. Camila Mendoza" data-i18n-placeholder="demoForm.namePlaceholder" />
+                        </label>
+                        <label class="demo-form__field">
+                            <span data-i18n="demoForm.emailLabel">Correo electrónico *</span>
+                            <input type="email" name="email" required placeholder="nombre@concesionaria.pe" data-i18n-placeholder="demoForm.emailPlaceholder" />
+                        </label>
+                    </div>
+
+                    <div class="demo-form__row">
+                        <label class="demo-form__field">
+                            <span data-i18n="demoForm.companyLabel">Concesionaria o empresa *</span>
+                            <input type="text" name="company" required placeholder="Ej. Automotores del Sur S.A.C." data-i18n-placeholder="demoForm.companyPlaceholder" />
+                        </label>
+                        <label class="demo-form__field">
+                            <span data-i18n="demoForm.rucLabel">RUC (opcional)</span>
+                            <input type="text" name="ruc" inputmode="numeric" maxlength="11" placeholder="20XXXXXXXXX" data-i18n-placeholder="demoForm.rucPlaceholder" />
+                        </label>
+                    </div>
+
+                    <div class="demo-form__row">
+                        <label class="demo-form__field">
+                            <span data-i18n="demoForm.typeLabel">Tipo de operación *</span>
+                            <select name="dealerType" required>
+                                <option value="new" data-i18n="demoForm.typeNew">Concesionaria de autos nuevos</option>
+                                <option value="used" data-i18n="demoForm.typeUsed">Concesionaria de autos usados</option>
+                                <option value="multi" data-i18n="demoForm.typeMulti">Multimarca (nuevos y usados)</option>
+                                <option value="bank" data-i18n="demoForm.typeBank">Entidad financiera aliada</option>
+                            </select>
+                        </label>
+                        <label class="demo-form__field">
+                            <span data-i18n="demoForm.planLabel">Plan de interés</span>
+                            <select name="plan">
+                                <option value="Plan Profesional Dealer ($189/mes)" data-i18n="demoForm.planPro">Plan Profesional Dealer ($189/mes)</option>
+                                <option value="Plan Corporativo Platinum ($349/mes)" data-i18n="demoForm.planPlat">Plan Corporativo Platinum ($349/mes)</option>
+                                <option value="Por definir" data-i18n="demoForm.planUndecided">Aún por definir</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <label class="demo-form__field">
+                        <span data-i18n="demoForm.messageLabel">Comentarios o disponibilidad horaria</span>
+                        <textarea name="message" rows="3" placeholder="Cuéntanos cuántas unidades manejas o en qué horario prefieres la demostración..." data-i18n-placeholder="demoForm.messagePlaceholder"></textarea>
+                    </label>
+
+                    <label class="demo-form__check">
+                        <input type="checkbox" name="acceptTerms" required />
+                        <span>
+                            <span data-i18n="demoForm.termsPrefix">Acepto los</span>
+                            <button type="button" class="demo-form__terms-link" data-legal="terms" data-i18n="demoForm.termsLink">Términos y Condiciones</button>
+                            <span data-i18n="demoForm.termsSuffix">de SmartFinance Drive.</span>
+                        </span>
+                    </label>
+
+                    <p class="demo-form__error" data-demo-error hidden></p>
+
+                    <div class="demo-form__footer">
+                        <span class="demo-form__notice" data-i18n="demoForm.notice">Se enviará una solicitud a soporte@smartfinancedrive.com</span>
+                        <button type="submit" class="btn btn--primary" data-demo-submit data-i18n="demoForm.submit">Enviar solicitud de demo</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="demo-success" data-demo-success-view hidden>
+                <div class="demo-success__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                </div>
+                <h3 data-i18n="demoSuccess.title">¡Solicitud de demo enviada!</h3>
+                <p class="demo-success__text" data-i18n="demoSuccess.body">Tu solicitud ha sido registrada para atención por correo electrónico. Recuerda que la demo no es inmediata: nuestro equipo se comunicará contigo dentro de las próximas 24 a 48 horas hábiles para coordinar la sesión.</p>
+                <div class="demo-success__summary" data-demo-summary></div>
+                <div class="demo-success__actions">
+                    <a href="#" class="btn btn--outline-dark" data-demo-mailto data-i18n="demoSuccess.mailto">Abrir copia en mi correo</a>
+                    <button type="button" class="btn btn--primary" data-demo-close data-i18n="demoSuccess.close">Listo</button>
+                </div>
+                <button type="button" class="demo-success__reset" data-demo-reset data-i18n="demoSuccess.another">Enviar otra solicitud</button>
             </div>
         </aside>
     </div>
