@@ -70,8 +70,8 @@
             'rec.paragraph': 'Si los compradores indecisos reciben recomendaciones personalizadas de autos nuevos y usados a través de un asistente guiado por presupuesto y estilo de vida, reduciremos el abandono en la fase de descubrimiento inicial.',
             'rec.cta': 'Ver membresías para concesionarias',
 
-            'product.title': 'Así se verá SmartFinance Drive por dentro',
-            'product.note': 'Vista previa del producto · próximamente',
+            'product.eyebrow': 'Sobre el producto',
+            'product.title': 'Conoce SmartFinance Drive por dentro',
 
             'segments.eyebrow': 'A quién servimos',
             'segments.title': 'Tres perfiles, un solo mercado',
@@ -345,8 +345,8 @@
             'rec.paragraph': 'If undecided buyers receive personalized recommendations for new and used cars through an assistant guided by budget and lifestyle, we will reduce drop-off during the initial discovery stage.',
             'rec.cta': 'See dealership memberships',
 
-            'product.title': 'Here\'s a preview of SmartFinance Drive',
-            'product.note': 'Product preview · coming soon',
+            'product.eyebrow': 'About the product',
+            'product.title': 'See SmartFinance Drive inside',
 
             'segments.eyebrow': 'Who we serve',
             'segments.title': 'Three profiles, one marketplace',
